@@ -2,7 +2,7 @@
 title: "Kubernetes Resources"
 layout: post
 published: true
-permalink: kubernetes
+permalink: /kubernetes-resources/
 tags: [ kubernetes, learning ]
 ---
 
