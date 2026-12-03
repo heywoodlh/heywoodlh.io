@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 2c20430bbc22
+# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
 ---
 # Source: universal-crossplane/templates/crossplane/rbac-manager-serviceaccount.yaml
 apiVersion: v1

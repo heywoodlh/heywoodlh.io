@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 2c20430bbc22
+# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
 ---
 # Source: cert-manager/templates/cainjector-serviceaccount.yaml
 apiVersion: v1

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 2c20430bbc22
+# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
 # plex
 ---
 apiVersion: onepassword.com/v1
@@ -58,6 +58,7 @@ spec:
   schedule: "0 0 * * *"
   jobTemplate:
     spec:
+      ttlSecondsAfterFinished: 86400
       template:
         spec:
           restartPolicy: Never

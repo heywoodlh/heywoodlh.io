@@ -1,0 +1,500 @@
+# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+---
+apiVersion: onepassword.com/v1
+kind: OnePasswordItem
+metadata:
+  name: "immich"
+  namespace: "default"
+spec:
+  itemPath: "vaults/Kubernetes/items/udspwt422lpk5bri23jzqgqfhm"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: immich-database
+  name: immich-database
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: immich-database
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: immich-database
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - env:
+            - name: POSTGRES_INITDB_ARGS
+              value: --data-checksums
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: immich
+                  key: db-name
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: immich
+                  key: db-password
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: immich
+                  key: db-username
+          image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+          name: immich-postgres
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - mountPath: /var/lib/postgresql/data
+              name: immich-db
+          ports:
+            - containerPort: 5432
+              protocol: TCP
+      restartPolicy: Always
+      volumes:
+        - name: immich-db
+          hostPath:
+            path: /media/data-ssd/immich/db
+            type: DirectoryOrCreate
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: immich-database
+  name: immich-database
+  namespace: default
+spec:
+  ports:
+    - name: "postgres"
+      port: 5432
+      targetPort: 5432
+  selector:
+    app: immich-database
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: immich-server
+  name: immich-server
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: immich-server
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: immich-server
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - env:
+            - name: TZ
+              value: "America/Denver"
+            - name: IMMICH_VERSION
+              value: "v3.2.2"
+            - name: DB_HOSTNAME
+              value: "immich-database.default.svc.cluster.local"
+            - name: UPLOAD_LOCATION
+              value: "/uploads"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: immich
+                  key: db-password
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: immich
+                  key: db-username
+            - name: DB_DATABASE_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: immich
+                  key: db-name
+            - name: REDIS_HOSTNAME
+              value: "immich-redis.default.svc.cluster.local"
+          image: ghcr.io/immich-app/immich-server:v3.2.2
+          name: immich-server
+          ports:
+            - containerPort: 2283
+              protocol: TCP
+          resources:
+            requests:
+              gpu.intel.com/i915: "1"
+              cpu: 500m
+              memory: 1024Mi
+            limits:
+              gpu.intel.com/i915: "1"
+              cpu: "1"
+              memory: 8Gi
+          volumeMounts:
+            - mountPath: /data
+              name: immich-data
+            - mountPath: /uploads
+              name: immich-uploads
+      restartPolicy: Always
+      volumes:
+        - name: immich-data
+          hostPath:
+            path: /media/data_pool/immich/data
+            type: DirectoryOrCreate
+        - name: immich-uploads
+          hostPath:
+            path: /media/data-ssd/immich/uploads
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: immich-server
+  name: immich-server
+  namespace: default
+spec:
+  ports:
+    - name: "http"
+      port: 80
+      targetPort: 2283
+  type: ClusterIP
+  selector:
+    app: immich-server
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: immich-redis
+  name: immich-redis
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: immich-redis
+  template:
+    metadata:
+      labels:
+        app: immich-redis
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - image: docker.io/valkey/valkey:8@sha256:81db6d39e1bba3b3ff32bd3a1b19a6d69690f94a3954ec131277b9a26b95b3aa
+          livenessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - redis-cli ping
+            initialDelaySeconds: 10
+            timeoutSeconds: 3
+            periodSeconds: 30
+          name: immich-redis
+          ports:
+            - containerPort: 6379
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: immich-redis
+  name: immich-redis
+  namespace: default
+spec:
+  ports:
+    - name: "redis"
+      port: 6379
+      targetPort: 6379
+  selector:
+    app: immich-redis
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: immich-tls
+  namespace: istio-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretName: immich-tls
+  issuerRef:
+    name: plex-acme
+    kind: Issuer
+  dnsNames:
+    - images.heywoodlh.io
+---
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: immich
+  namespace: istio-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  selector:
+    app.kubernetes.io/name: immich-gateway
+  servers:
+    - port:
+        number: 80
+        name: http-immich
+        protocol: HTTP
+      hosts:
+        - images.heywoodlh.io
+      tls:
+        httpsRedirect: true
+    - port:
+        number: 443
+        name: https-immich
+        protocol: HTTPS
+      tls:
+        mode: SIMPLE
+        credentialName: immich-tls
+      hosts:
+        - images.heywoodlh.io
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: immich-crowdsec
+  namespace: istio-system
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: immich-gateway
+  action: CUSTOM
+  provider:
+    name: crowdsec
+  rules:
+    - to:
+        - operation:
+            ports:
+              - "80"
+              - "443"
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: immich
+  namespace: istio-system
+spec:
+  hosts:
+    - images.heywoodlh.io
+  gateways:
+    - immich
+  http:
+    - timeout: 24h
+      route:
+        - destination:
+            host: immich-server.default.svc.cluster.local
+            port:
+              number: 80
+---
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: immich-tailscale
+  namespace: istio-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  selector:
+    app.kubernetes.io/name: immich-tailscale-gateway
+  servers:
+    - port:
+        number: 80
+        name: http-immich-tailscale
+        protocol: HTTP
+      hosts:
+        - immich.barn-banana.ts.net
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: immich-tailscale
+  namespace: istio-system
+spec:
+  hosts:
+    - immich.barn-banana.ts.net
+  gateways:
+    - immich-tailscale
+  http:
+    - timeout: 24h
+      route:
+        - destination:
+            host: immich-server.default.svc.cluster.local
+            port:
+              number: 80
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-server
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-server
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Only the Istio ingress gateways may reach the Immich API.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: istio-system
+      ports:
+        - protocol: TCP
+          port: 2283
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: immich-database
+      ports:
+        - protocol: TCP
+          port: 5432
+    - to:
+        - podSelector:
+            matchLabels:
+              app: immich-redis
+      ports:
+        - protocol: TCP
+          port: 6379
+    - to:
+        - podSelector:
+            matchLabels:
+              app: immich-machine-learning
+      ports:
+        - protocol: TCP
+          port: 3003
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Internet only: no cluster, LAN, tailnet, or link-local destinations.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-database
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-database
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: immich-server
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-redis
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-redis
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: immich-server
+      ports:
+        - protocol: TCP
+          port: 6379
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-machine-learning
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-machine-learning
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: immich-server
+      ports:
+        - protocol: TCP
+          port: 3003
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+              - 172.16.0.0/12
+              - 192.168.0.0/16
