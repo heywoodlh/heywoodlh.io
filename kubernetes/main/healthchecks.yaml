@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 4ac56a6f0575
+# heywoodlh/nixos-configs kubernetes manifests at c7a4025eeabb
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
 metadata:
