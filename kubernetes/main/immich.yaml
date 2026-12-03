@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at c7a4025eeabb
+# heywoodlh/nixos-configs kubernetes manifests at 2c20430bbc22
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -27,6 +27,7 @@ spec:
       labels:
         app: immich-database
     spec:
+      automountServiceAccountToken: false
       containers:
         - env:
             - name: POSTGRES_INITDB_ARGS
@@ -48,6 +49,10 @@ spec:
                   key: db-username
           image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
           name: immich-postgres
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
           volumeMounts:
             - mountPath: /var/lib/postgresql/data
               name: immich-db
@@ -96,6 +101,7 @@ spec:
       labels:
         app: immich-server
     spec:
+      automountServiceAccountToken: false
       containers:
         - env:
             - name: TZ
@@ -168,10 +174,6 @@ spec:
   type: ClusterIP
   selector:
     app: immich-server
-status:
-  loadBalancer:
-    ingress:
-    - ip: 192.168.1.22
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -190,16 +192,33 @@ spec:
       labels:
         app: immich-redis
     spec:
+      automountServiceAccountToken: false
       containers:
         - image: docker.io/valkey/valkey:8@sha256:81db6d39e1bba3b3ff32bd3a1b19a6d69690f94a3954ec131277b9a26b95b3aa
           livenessProbe:
             exec:
               command:
-                - redis-cli ping || exit 1
+                - sh
+                - -c
+                - redis-cli ping
+            initialDelaySeconds: 10
+            timeoutSeconds: 3
+            periodSeconds: 30
           name: immich-redis
           ports:
             - containerPort: 6379
               protocol: TCP
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
       restartPolicy: Always
 ---
 apiVersion: v1
@@ -333,3 +352,149 @@ spec:
             host: immich-server.default.svc.cluster.local
             port:
               number: 80
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-server
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-server
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Only the Istio ingress gateways may reach the Immich API.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: istio-system
+      ports:
+        - protocol: TCP
+          port: 2283
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: immich-database
+      ports:
+        - protocol: TCP
+          port: 5432
+    - to:
+        - podSelector:
+            matchLabels:
+              app: immich-redis
+      ports:
+        - protocol: TCP
+          port: 6379
+    - to:
+        - podSelector:
+            matchLabels:
+              app: immich-machine-learning
+      ports:
+        - protocol: TCP
+          port: 3003
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Internet only: no cluster, LAN, tailnet, or link-local destinations.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-database
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-database
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: immich-server
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-redis
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-redis
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: immich-server
+      ports:
+        - protocol: TCP
+          port: 6379
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: immich-machine-learning
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: immich-machine-learning
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: immich-server
+      ports:
+        - protocol: TCP
+          port: 3003
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+              - 172.16.0.0/12
+              - 192.168.0.0/16

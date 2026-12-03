@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at c7a4025eeabb
+# heywoodlh/nixos-configs kubernetes manifests at 2c20430bbc22
 # Source: harbor/templates/core/core-cm.yaml
 apiVersion: v1
 kind: ConfigMap

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at c7a4025eeabb
+# heywoodlh/nixos-configs kubernetes manifests at 2c20430bbc22
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -19,12 +19,17 @@ spec:
       labels:
         app: immich-machine-learning
     spec:
+      automountServiceAccountToken: false
       containers:
         - env:
             - name: IMMICH_VERSION
               value: "v3.2.2"
           image: ghcr.io/immich-app/immich-machine-learning:v3.2.2-openvino
           name: immich-machine-learning
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
           volumeMounts:
             - mountPath: /cache
               name: model-cache
@@ -54,10 +59,6 @@ metadata:
     app: immich-machine-learning
   name: immich-machine-learning
   namespace: default
-  annotations:
-    tailscale.com/expose: "true"
-    tailscale.com/hostname: "immich-ml"
-    tailscale.com/tags: "tag:immich"
 spec:
   ports:
     - name: "immich-ml"

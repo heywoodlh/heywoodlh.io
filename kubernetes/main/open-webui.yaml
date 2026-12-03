@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at c7a4025eeabb
+# heywoodlh/nixos-configs kubernetes manifests at 2c20430bbc22
 ---
 apiVersion: v1
 kind: Namespace
@@ -15,7 +15,7 @@ metadata:
     tailscale.com/hostname: "open-webui"
     tailscale.com/tags: "tag:http"
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: open-webui
   ports:
