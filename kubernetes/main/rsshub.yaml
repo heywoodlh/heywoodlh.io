@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -61,6 +61,7 @@ spec:
       labels:
         app: rsshub-redis
     spec:
+      terminationGracePeriodSeconds: 120
       nodeSelector:
         kubernetes.io/hostname: homelab
       containers:

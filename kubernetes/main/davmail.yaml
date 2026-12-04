@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -70,12 +70,19 @@ spec:
       labels:
         app: davmail
     spec:
+      priorityClassName: mail
       serviceAccountName: davmail
       securityContext:
         fsGroup: 1000
       containers:
       - name: davmail
         image: "docker.io/heywoodlh/davmail:7.1.0"
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            memory: "512Mi"
         ports:
         - name: kasmvnc
           containerPort: 3000

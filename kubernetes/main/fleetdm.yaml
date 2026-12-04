@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -68,13 +68,6 @@ spec:
           value: "http://ntfy.default.svc.cluster.local"
         - name: NTFY_TOPIC
           value: "security-notifications"
-        resources:
-          requests:
-            cpu: 25m
-            memory: 32Mi
-          limits:
-            cpu: 250m
-            memory: 128Mi
 ---
 apiVersion: v1
 kind: Service
@@ -202,6 +195,7 @@ spec:
       labels:
         app: fleet-mysql
     spec:
+      terminationGracePeriodSeconds: 120
       containers:
       - name: fleet-mysql
         image: docker.io/mysql:8.4.7
@@ -245,6 +239,7 @@ spec:
       labels:
         app: fleet-redis
     spec:
+      terminationGracePeriodSeconds: 120
       containers:
       - name: fleet-redis
         image: docker.io/redis:8.0-M02-alpine3.21

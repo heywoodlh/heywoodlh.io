@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 # Source: base/templates/reader-serviceaccount.yaml
 # This singleton service account aggregates reader permissions for the revisions in a given cluster
@@ -17965,7 +17965,10 @@ data:
         ]
       },
       "resources": {
-        "limits": {},
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
         "requests": {
           "cpu": "100m",
           "memory": "512Mi"
@@ -18149,7 +18152,10 @@ data:
       "podLabels": {},
       "replicaCount": 1,
       "resources": {
-        "limits": {},
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
         "requests": {
           "cpu": "100m",
           "memory": "512Mi"
@@ -20963,7 +20969,9 @@ spec:
           - name: PLATFORM
             value: ""
           resources:
-            limits: {}
+            limits:
+              cpu: "1"
+              memory: 1Gi
             requests:
               cpu: 100m
               memory: 512Mi
@@ -21452,7 +21460,9 @@ spec:
             protocol: TCP
             name: http-envoy-prom
           resources:
-            limits: null
+            limits:
+              cpu: 500m
+              memory: 256Mi
             requests:
               cpu: 10m
               memory: 64Mi
@@ -21634,7 +21644,9 @@ spec:
             protocol: TCP
             name: http-envoy-prom
           resources:
-            limits: null
+            limits:
+              cpu: 500m
+              memory: 256Mi
             requests:
               cpu: 10m
               memory: 64Mi
@@ -21818,7 +21830,9 @@ spec:
             protocol: TCP
             name: http-envoy-prom
           resources:
-            limits: null
+            limits:
+              cpu: 500m
+              memory: 256Mi
             requests:
               cpu: 10m
               memory: 64Mi

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: Service
@@ -69,12 +69,8 @@ spec:
               mountPath: /config
           resources:
             requests:
-              cpu: "1000m"
-              memory: "12Gi"
               gpu.intel.com/i915: "1"
             limits:
-              cpu: "8"
-              memory: "32Gi"
               gpu.intel.com/i915: "1"
           startupProbe:
             httpGet:

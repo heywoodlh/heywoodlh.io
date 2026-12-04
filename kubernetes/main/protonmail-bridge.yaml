@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -17,10 +17,17 @@ spec:
       labels:
         app: protonmail-bridge
     spec:
+      priorityClassName: mail
       nodeSelector:
         kubernetes.io/hostname: homelab
       containers:
       - image: docker.io/heywoodlh/tmp:protonmail-bridge-fix-798e66e
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "128Mi"
+          limits:
+            memory: "1Gi"
         name: protonmail-bridge
         ports:
         - name: smtp
@@ -78,10 +85,17 @@ spec:
       labels:
         app: ferroxide
     spec:
+      priorityClassName: mail
       nodeSelector:
         kubernetes.io/hostname: homelab
       containers:
       - image: docker.io/heywoodlh/ferroxide:2026_01
+        resources:
+          requests:
+            cpu: "25m"
+            memory: "64Mi"
+          limits:
+            memory: "512Mi"
         name: ferroxide
         command: [ "/bin/bash", "-c", "--" ]
         args: [ "ferroxide -config-home /config -carddav-host 0.0.0.0 -caldav-host 0.0.0.0 -disable-imap -disable-smtp serve" ]

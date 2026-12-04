@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: Service
@@ -152,13 +152,6 @@ spec:
         - name: scrutiny-proxy
           image: "docker.io/caddy:2.11-alpine"
           imagePullPolicy: IfNotPresent
-          resources:
-            requests:
-              cpu: 10m
-              memory: 32Mi
-            limits:
-              cpu: 100m
-              memory: 128Mi
           ports:
             - name: scrutiny-proxy
               containerPort: 80

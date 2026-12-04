@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -27,6 +27,8 @@ spec:
       labels:
         app: immich-database
     spec:
+      terminationGracePeriodSeconds: 120
+      priorityClassName: immich
       automountServiceAccountToken: false
       containers:
         - env:
@@ -48,6 +50,12 @@ spec:
                   name: immich
                   key: db-username
           image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              memory: "4Gi"
           name: immich-postgres
           securityContext:
             allowPrivilegeEscalation: false
@@ -89,6 +97,8 @@ metadata:
     app: immich-server
   name: immich-server
   namespace: default
+  annotations:
+    heywoodlh.io/cascade: always
 spec:
   replicas: 1
   selector:
@@ -101,6 +111,7 @@ spec:
       labels:
         app: immich-server
     spec:
+      priorityClassName: immich
       automountServiceAccountToken: false
       containers:
         - env:
@@ -141,7 +152,6 @@ spec:
               memory: 1024Mi
             limits:
               gpu.intel.com/i915: "1"
-              cpu: "1"
               memory: 8Gi
           volumeMounts:
             - mountPath: /data
@@ -192,6 +202,8 @@ spec:
       labels:
         app: immich-redis
     spec:
+      terminationGracePeriodSeconds: 120
+      priorityClassName: immich
       automountServiceAccountToken: false
       containers:
         - image: docker.io/valkey/valkey:8@sha256:81db6d39e1bba3b3ff32bd3a1b19a6d69690f94a3954ec131277b9a26b95b3aa
@@ -213,7 +225,6 @@ spec:
               cpu: 10m
               memory: 64Mi
             limits:
-              cpu: 250m
               memory: 256Mi
           securityContext:
             allowPrivilegeEscalation: false

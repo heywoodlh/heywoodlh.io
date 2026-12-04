@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: Service
@@ -40,13 +40,6 @@ spec:
         image: docker.io/heywoodlh/http-files:v2.10.2
         ports:
         - containerPort: 80
-        resources:
-          requests:
-            cpu: 10m
-            memory: 32Mi
-          limits:
-            cpu: 500m
-            memory: 256Mi
         volumeMounts:
         - name: http-files
           mountPath: /web
@@ -264,13 +257,6 @@ spec:
               value: /kiwix
             securityContext:
               runAsUser: 0
-            resources:
-              requests:
-                cpu: 50m
-                memory: 64Mi
-              limits:
-                cpu: 500m
-                memory: 512Mi
             volumeMounts:
             - name: urls
               mountPath: /config
@@ -432,13 +418,6 @@ spec:
               value: /kiwix/android
             securityContext:
               runAsUser: 0
-            resources:
-              requests:
-                cpu: 50m
-                memory: 64Mi
-              limits:
-                cpu: 500m
-                memory: 512Mi
             volumeMounts:
             - name: sources
               mountPath: /config

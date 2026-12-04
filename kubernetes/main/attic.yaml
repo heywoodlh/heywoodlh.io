@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -76,6 +76,7 @@ spec:
         app.kubernetes.io/name: attic
         app.kubernetes.io/instance: attic
     spec:
+      priorityClassName: attic
       securityContext:
         {}
       initContainers:
@@ -108,7 +109,6 @@ spec:
               cpu: 250m
               memory: 512Mi
             limits:
-              cpu: "4"
               memory: 6784Mi
           volumeMounts:
             - name: server-toml
@@ -245,13 +245,6 @@ spec:
                     connect-timeout = 5
                     extra-substituters = http://attic.default.svc.cluster.local/nixos
                     extra-trusted-public-keys = nixos:4q9iokR56gpJfsHh0UKn9Hj1cPplvM879XVgnRstpNU=
-              resources:
-                requests:
-                  cpu: 250m
-                  memory: 2Gi
-                limits:
-                  cpu: "6"
-                  memory: 24Gi
               volumeMounts:
                 - name: nix-store
                   mountPath: /nix

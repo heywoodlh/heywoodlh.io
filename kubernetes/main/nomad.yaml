@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -1663,13 +1663,6 @@ spec:
             path: /healthz
             port: http
           periodSeconds: 10
-        resources:
-          requests:
-            cpu: 1m
-            memory: 32Mi
-          limits:
-            cpu: 500m
-            memory: 256Mi
         volumeMounts:
         - name: dashboard
           mountPath: /data
@@ -1684,13 +1677,6 @@ spec:
         command: ["/bin/sh", "/etc/nomad/kiwix-serve.sh"]
         securityContext:
           runAsUser: 0
-        resources:
-          requests:
-            cpu: 1m
-            memory: 256Mi
-          limits:
-            cpu: 2000m
-            memory: 2Gi
         volumeMounts:
         - name: kiwix-serve
           mountPath: /data
@@ -1715,13 +1701,6 @@ spec:
             path: /api/regions
             port: 8082
           periodSeconds: 10
-        resources:
-          requests:
-            cpu: 1m
-            memory: 128Mi
-          limits:
-            cpu: 2000m
-            memory: 1Gi
         volumeMounts:
         - name: maps
           mountPath: /data
@@ -1735,13 +1714,6 @@ spec:
           value: /notes
         - name: SB_PORT
           value: "8083"
-        resources:
-          requests:
-            cpu: 1m
-            memory: 256Mi
-          limits:
-            cpu: 2000m
-            memory: 1Gi
         volumeMounts:
         - name: notes
           mountPath: /data
@@ -1755,13 +1727,6 @@ spec:
             path: /
             port: 8080
           periodSeconds: 10
-        resources:
-          requests:
-            cpu: 1m
-            memory: 64Mi
-          limits:
-            cpu: 500m
-            memory: 256Mi
         volumeMounts:
         - name: meshtastic-web
           mountPath: /data
@@ -1771,13 +1736,6 @@ spec:
       - name: files
         image: docker.io/library/caddy:2.11.9-alpine
         command: ["caddy", "run", "--config", "/etc/nomad/files.Caddyfile", "--adapter", "caddyfile"]
-        resources:
-          requests:
-            cpu: 1m
-            memory: 32Mi
-          limits:
-            cpu: 500m
-            memory: 256Mi
         volumeMounts:
         - name: files
           mountPath: /srv
@@ -1815,13 +1773,6 @@ spec:
             path: /v2/
             port: registry
           periodSeconds: 10
-        resources:
-          requests:
-            cpu: 1m
-            memory: 64Mi
-          limits:
-            cpu: 1000m
-            memory: 512Mi
         volumeMounts:
         - name: docker
           mountPath: /var/lib/registry
@@ -1839,13 +1790,6 @@ spec:
           value: "5.7.2"
         securityContext:
           runAsUser: 0
-        resources:
-          requests:
-            cpu: 1m
-            memory: 64Mi
-          limits:
-            cpu: 500m
-            memory: 256Mi
         volumeMounts:
         - name: maps
           mountPath: /data
@@ -1860,13 +1804,6 @@ spec:
           value: 127.0.0.1:5000
         securityContext:
           runAsUser: 0
-        resources:
-          requests:
-            cpu: 1m
-            memory: 128Mi
-          limits:
-            cpu: 2000m
-            memory: 1Gi
         volumeMounts:
         - name: scripts
           mountPath: /etc/nomad
@@ -1879,13 +1816,6 @@ spec:
           value: /srv/comaps
         securityContext:
           runAsUser: 0
-        resources:
-          requests:
-            cpu: 1m
-            memory: 64Mi
-          limits:
-            cpu: 1000m
-            memory: 512Mi
         volumeMounts:
         - name: files
           mountPath: /srv
@@ -1902,13 +1832,6 @@ spec:
           value: "nixos-26.05"
         securityContext:
           runAsUser: 0
-        resources:
-          requests:
-            cpu: 1m
-            memory: 64Mi
-          limits:
-            cpu: 1000m
-            memory: 512Mi
         volumeMounts:
         - name: files
           mountPath: /srv
@@ -1990,13 +1913,6 @@ spec:
               value: nomad.nomad.svc.cluster.local:80
             securityContext:
               runAsUser: 0
-            resources:
-              requests:
-                cpu: 100m
-                memory: 128Mi
-              limits:
-                cpu: 2000m
-                memory: 1Gi
             volumeMounts:
             - name: scripts
               mountPath: /etc/nomad
@@ -2039,13 +1955,6 @@ spec:
               value: /mirror
             securityContext:
               runAsUser: 0
-            resources:
-              requests:
-                cpu: 100m
-                memory: 256Mi
-              limits:
-                cpu: 2000m
-                memory: 2Gi
             volumeMounts:
             - name: files
               mountPath: /mirror
@@ -2095,13 +2004,6 @@ spec:
               value: /mirror
             securityContext:
               runAsUser: 0
-            resources:
-              requests:
-                cpu: 100m
-                memory: 128Mi
-              limits:
-                cpu: 2000m
-                memory: 1Gi
             volumeMounts:
             - name: files
               mountPath: /mirror
@@ -2151,13 +2053,6 @@ spec:
               value: /mirror
             securityContext:
               runAsUser: 0
-            resources:
-              requests:
-                cpu: 100m
-                memory: 256Mi
-              limits:
-                cpu: 2000m
-                memory: 2Gi
             volumeMounts:
             - name: files
               mountPath: /mirror

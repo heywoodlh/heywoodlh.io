@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: Namespace
@@ -25,10 +25,17 @@ spec:
       labels:
         app: syncthing
     spec:
+      priorityClassName: syncthing
       nodeSelector:
         kubernetes.io/hostname: homelab
       containers:
       - image: docker.io/syncthing/syncthing:1.30.0
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "256Mi"
+          limits:
+            memory: "4Gi"
         name: syncthing
         ports:
         - name: web-ui

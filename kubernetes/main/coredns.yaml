@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: Namespace
@@ -152,7 +152,6 @@ spec:
           mountPath: /etc/coredns
         resources:
           limits:
-            cpu: 100m
             memory: 128Mi
           requests:
             cpu: 100m

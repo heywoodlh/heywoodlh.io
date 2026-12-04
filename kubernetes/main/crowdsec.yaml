@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
 metadata:
@@ -19,8 +19,8 @@ metadata:
   namespace: security
 type: Opaque
 data:
-  csLapiSecret: VExeRiliY1JVMURFWTUxeztpazNAa1B3TEEnVD9WVmV8V2Z+azB1e1lqREFZRHBYPHFqQXBwXVB+XUZWNE90cA==
-  registrationToken: ZnQ2TFB1OWNrNnJoUkUzQjNGME9VelFHRURxemh5QlFDa01lcjl5YzhGOEdGeUt5
+  csLapiSecret: Ki96R1BlVkNASl9NTUk/amd2J2YoVU1pVVRAKnFNQ052dTxXMHApYSdLP2YwR0A5aUBOZz1iKjZDaHxTKHlCVw==
+  registrationToken: eGRLNlROY3M5YndXN041QU5UQnBBOHpIY1pRMHU1QVNZeFlPTDBCZFdlTjkyRDhs
 ---
 # Source: crowdsec/templates/docker-start-configmap.yaml
 apiVersion: v1
@@ -501,7 +501,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/lapi-secret: 561edbfaa63b97f9c7752c19eb08ff7e4e795e41437484182327414b21a7cedc
+        checksum/lapi-secret: c48fdb8c42e74b2c7babb8726d5b562d45da31459b68f5e20efecb51378c516c
         checksum/lapi-configmap: 5f81bdc08f32bc76fdb8210fa8afd96c741d1bb334f2cbf5d3a76cd7cd8e4ba7
       labels:
         k8s-app: crowdsec
@@ -539,6 +539,9 @@ spec:
                   key: password
                   name: crowdsec-bouncer-key
           resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
             requests:
               cpu: 10m
               memory: 64Mi
@@ -805,6 +808,9 @@ spec:
                   name: "crowdsec-bouncer-key"
                   key: "password"
           resources:
+            limits:
+              cpu: 200m
+              memory: 256Mi
             requests:
               cpu: 10m
               memory: 64Mi

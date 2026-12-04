@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: Namespace
@@ -50,7 +50,3 @@ spec:
         name: drawio
         ports:
         - containerPort: 8080
-        resources:
-          limits:
-            cpu: 250m
-            memory: 3Gi

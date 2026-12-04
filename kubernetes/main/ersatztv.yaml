@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -44,8 +44,6 @@ spec:
             requests:
               gpu.intel.com/i915: "1"
             limits:
-              cpu: 250m
-              memory: 3Gi
               gpu.intel.com/i915: "1"
       restartPolicy: Always
       volumes:

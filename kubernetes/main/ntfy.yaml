@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -40,8 +40,15 @@ spec:
       labels:
         app: ntfy
     spec:
+      priorityClassName: ntfy
       containers:
       - image: docker.io/binwiederhier/ntfy:v2.15.0
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            memory: "256Mi"
         name: ntfy
         command: ["ntfy"]
         args: ["serve", "--cache-file", "/var/cache/ntfy/cache.db"]

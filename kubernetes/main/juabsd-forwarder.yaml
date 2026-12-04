@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -92,7 +92,7 @@ spec:
       labels:
         app: juabsd-forwarder
       annotations:
-        checksum/forwards: "f75cdb6979a5028a6dc4b799b367c4d4fc48aef432db78dbb955a9dbe117f696"
+        checksum/forwards: "cbf65b78ea6240486fe923b294efcbc8d12161df90a8fb01d6bf2f4a2063a12a"
     spec:
       serviceAccountName: juabsd-forwarder
       securityContext:
@@ -131,13 +131,6 @@ spec:
           mountPath: /dev/net/tun
         securityContext:
           privileged: true
-        resources:
-          requests:
-            cpu: 50m
-            memory: 64Mi
-          limits:
-            cpu: 200m
-            memory: 256Mi
       - name: forwarder
         image: "docker.io/library/caddy:2.11.9"
         command: ["caddy"]
@@ -160,13 +153,6 @@ spec:
           readOnlyRootFilesystem: true
           capabilities:
             drop: ["ALL"]
-        resources:
-          requests:
-            cpu: 10m
-            memory: 16Mi
-          limits:
-            cpu: 100m
-            memory: 64Mi
       volumes:
       - name: dev-net-tun
         hostPath:

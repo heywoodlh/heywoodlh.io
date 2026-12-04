@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -25,6 +25,7 @@ spec:
       labels:
         app: miniflux-db
     spec:
+      terminationGracePeriodSeconds: 120
       nodeSelector:
         kubernetes.io/hostname: homelab
       containers:

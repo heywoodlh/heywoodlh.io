@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 # Intel GPU device plugin, advertises gpu.intel.com/i915 to kubelet
 ---
 apiVersion: apps/v1
@@ -22,6 +22,7 @@ spec:
       labels:
         app: intel-gpu-plugin
     spec:
+      priorityClassName: system-node-critical
       nodeSelector:
         intel.feature.node.kubernetes.io/gpu: "true"
       containers:
@@ -40,7 +41,6 @@ spec:
             cpu: 40m
             memory: 45Mi
           limits:
-            cpu: 100m
             memory: 90Mi
         volumeMounts:
         - name: devfs

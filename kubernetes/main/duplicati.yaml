@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -65,6 +65,7 @@ spec:
       labels:
         app: duplicati
     spec:
+      priorityClassName: duplicati
       nodeSelector:
         kubernetes.io/hostname: homelab
       serviceAccountName: duplicati
@@ -80,7 +81,6 @@ spec:
               cpu: 100m
               memory: 4Gi
             limits:
-              cpu: "4"
               memory: 24Gi
           volumeMounts:
             - mountPath: /config

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 5fd417c566a3
+# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -31,10 +31,17 @@ spec:
         app.kubernetes.io/name: cloudflare-tunnel
         app.kubernetes.io/instance: cloudflared
     spec:
+      priorityClassName: cloudflared
       restartPolicy: Always
       containers:
         - name: cloudflare-tunnel
           image: "docker.io/cloudflare/cloudflared:2026.10.3"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              memory: "256Mi"
           imagePullPolicy: IfNotPresent
           env:
             - name: CLOUDFLARED_TOKEN
