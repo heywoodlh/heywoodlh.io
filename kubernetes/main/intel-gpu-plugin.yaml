@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 6dbb762c116d
+# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
 # Intel GPU device plugin, advertises gpu.intel.com/i915 to kubelet
 ---
 apiVersion: apps/v1

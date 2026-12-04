@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 6dbb762c116d
+# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
 ---
 apiVersion: v1
 kind: LimitRange

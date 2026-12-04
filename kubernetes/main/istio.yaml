@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 6dbb762c116d
+# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
 ---
 # Source: base/templates/reader-serviceaccount.yaml
 # This singleton service account aggregates reader permissions for the revisions in a given cluster

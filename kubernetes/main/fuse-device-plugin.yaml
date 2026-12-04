@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 6dbb762c116d
+# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
 # Plugin for unprivileged FUSE usage, i.e. unprivileged podman
 ---
 apiVersion: apps/v1

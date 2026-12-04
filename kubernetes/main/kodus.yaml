@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 6dbb762c116d
+# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
 ---
 apiVersion: v1
 kind: Namespace
@@ -399,7 +399,7 @@ spec:
       labels:
         app: kodus-web
       annotations:
-        checksum/config: "41e093596e5007fba14a87a0c5adee52fcb2211c407abb1acd505844f0abfb53"
+        checksum/config: "19be53edde08bb74fd9029e53bc7dbebf5da22ca7dc03509f555cc740e71fcb4"
     spec:
       containers:
         - name: web
@@ -509,7 +509,7 @@ spec:
       labels:
         app: kodus-api
       annotations:
-        checksum/config: "41e093596e5007fba14a87a0c5adee52fcb2211c407abb1acd505844f0abfb53"
+        checksum/config: "19be53edde08bb74fd9029e53bc7dbebf5da22ca7dc03509f555cc740e71fcb4"
     spec:
       terminationGracePeriodSeconds: 90
       containers:
@@ -679,7 +679,7 @@ spec:
       labels:
         app: kodus-webhooks
       annotations:
-        checksum/config: "41e093596e5007fba14a87a0c5adee52fcb2211c407abb1acd505844f0abfb53"
+        checksum/config: "19be53edde08bb74fd9029e53bc7dbebf5da22ca7dc03509f555cc740e71fcb4"
     spec:
       containers:
         - name: webhooks
@@ -802,7 +802,7 @@ spec:
       labels:
         app: kodus-worker
       annotations:
-        checksum/config: "41e093596e5007fba14a87a0c5adee52fcb2211c407abb1acd505844f0abfb53"
+        checksum/config: "19be53edde08bb74fd9029e53bc7dbebf5da22ca7dc03509f555cc740e71fcb4"
     spec:
       terminationGracePeriodSeconds: 90
       containers:
@@ -944,15 +944,15 @@ metadata:
 data:
   reconcile.sql: |
     UPDATE auth_integrations ai
-    SET "authDetails" = jsonb_set(jsonb_set(ai."authDetails", '{accountType}', '"user"'), '{org}', '"heywoodlh"')
+    SET "authDetails" = jsonb_set(jsonb_set(ai."authDetails", '{accountType}', '"user"'), '{org}', '"heywoodlh-bot"')
     FROM integrations i
     WHERE i.auth_integration_id = ai.uuid
       AND i.platform = 'GITHUB'
       AND i."integrationCategory" = 'CODE_MANAGEMENT'
       AND ai."authDetails"->>'authMode' = 'token'
-      AND ai."authDetails"->>'org' IN ('NixOS', 'heywoodlh')
+      AND ai."authDetails"->>'org' IN ('NixOS', 'heywoodlh-bot')
       AND (ai."authDetails"->>'accountType' IS DISTINCT FROM 'user'
-           OR ai."authDetails"->>'org' IS DISTINCT FROM 'heywoodlh');
+           OR ai."authDetails"->>'org' IS DISTINCT FROM 'heywoodlh-bot');
 
     UPDATE organization_parameters
     SET "configValue" = jsonb_set(
