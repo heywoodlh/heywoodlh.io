@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
+# heywoodlh/nixos-configs kubernetes manifests at 6dbb762c116d
 ---
 apiVersion: apps/v1
 kind: Deployment

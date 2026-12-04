@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at bfdba7279e3d
+# heywoodlh/nixos-configs kubernetes manifests at 6dbb762c116d
 ---
 # k3s owns kube-system/coredns and rewrites it on start; it imports coredns-custom *.server blocks
 apiVersion: v1
