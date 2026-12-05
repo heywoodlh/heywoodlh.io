@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: v1
 data:
@@ -205,7 +205,7 @@ metadata:
   name: "frigate"
   namespace: "default"
 spec:
-  itemPath: "vaults/Kubernetes/items/5r2mzxzqbozrmctx6qthzqgouy"
+  itemPath: "vaults/kubernetes/items/5r2mzxzqbozrmctx6qthzqgouy"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -313,7 +313,7 @@ metadata:
   name: "eufy"
   namespace: "default"
 spec:
-  itemPath: "vaults/Kubernetes/items/2bt7kfmjowtpqsvdvqvewn7ase"
+  itemPath: "vaults/kubernetes/items/2bt7kfmjowtpqsvdvqvewn7ase"
 ---
 apiVersion: apps/v1
 kind: Deployment

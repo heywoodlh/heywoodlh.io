@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -9,7 +9,7 @@ metadata:
   name: beeper-key
   namespace: messaging
 spec:
-  itemPath: vaults/Kubernetes/items/ujxgo6q3j7k44nr4vgxgkh3zoi
+  itemPath: vaults/kubernetes/items/ujxgo6q3j7k44nr4vgxgkh3zoi
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -20,7 +20,7 @@ metadata:
   name: beeper-bluebubbles
   namespace: messaging
 spec:
-  itemPath: vaults/Kubernetes/items/ho6p75vydj7jxykh2i2kd45cta
+  itemPath: vaults/kubernetes/items/ho6p75vydj7jxykh2i2kd45cta
 ---
 apiVersion: v1
 kind: ConfigMap

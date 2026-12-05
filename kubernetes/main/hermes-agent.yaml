@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "hermes-agent"
   namespace: "machine-learning"
 spec:
-  itemPath: "vaults/Kubernetes/items/frv6yulia3fh3jpuzfwnvjfmwy"
+  itemPath: "vaults/kubernetes/items/frv6yulia3fh3jpuzfwnvjfmwy"
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -225,6 +225,14 @@ spec:
                 secretKeyRef:
                   name: hermes-agent
                   key: password
+            - name: MEMOS_URL
+              value: "http://memos.barn-banana.ts.net"
+            - name: MEMOS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: memos
+                  key: token
+                  optional: true
           ports:
             - name: hermes-ui
               containerPort: 8080

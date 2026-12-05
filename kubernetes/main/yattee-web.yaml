@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -27,7 +27,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: yattee-web
-          image: "ghcr.io/heywoodlh/yattee-web:0.1.1"
+          image: "ghcr.io/heywoodlh/yattee-web:0.2.0"
           imagePullPolicy: Always
           ports:
             - name: http

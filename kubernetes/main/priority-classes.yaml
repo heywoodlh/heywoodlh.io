@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 # Ordered per the priorities in issue #221: lower numbers are preempted first.
 apiVersion: scheduling.k8s.io/v1

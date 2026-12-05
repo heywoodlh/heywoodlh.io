@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 # Source: harbor/templates/core/core-cm.yaml
 apiVersion: v1
 kind: ConfigMap
@@ -1716,28 +1716,31 @@ items:
       : \"docker-hub\", \"url\": \"https://hub.docker.com\", \"credentials\": (\"\
       DOCKERHUB_USERNAME\", \"DOCKERHUB_TOKEN\")},\n    {\"name\": \"ghcr\", \"type\"\
       : \"github-ghcr\", \"url\": \"https://ghcr.io\"},\n    {\"name\": \"quay\",\
-      \ \"type\": \"quay\", \"url\": \"https://quay.io\"},\n]\n\n\ndef call(method,\
-      \ path, body=None):\n    data = json.dumps(body).encode() if body is not None\
-      \ else None\n    request = urllib.request.Request(\n        API + path,\n  \
-      \      data=data,\n        method=method,\n        headers={\"Authorization\"\
+      \ \"type\": \"docker-registry\", \"url\": \"https://quay.io\"},\n]\n\n\ndef\
+      \ call(method, path, body=None):\n    data = json.dumps(body).encode() if body\
+      \ is not None else None\n    request = urllib.request.Request(\n        API\
+      \ + path,\n        data=data,\n        method=method,\n        headers={\"Authorization\"\
       : AUTH, \"Content-Type\": \"application/json\"},\n    )\n    try:\n        with\
       \ urllib.request.urlopen(request, timeout=30) as response:\n            raw\
       \ = response.read()\n            return response.status, json.loads(raw) if\
       \ raw else None\n    except urllib.error.HTTPError as err:\n        return err.code,\
-      \ err.read().decode(errors=\"replace\")\n\n\ndef require(status, what, ok=(200,\
-      \ 201)):\n    if status not in ok:\n        sys.exit(\"%s failed with HTTP %s\"\
-      \ % (what, status))\n\n\ndef find_registry(name):\n    status, found = call(\"\
-      GET\", \"/registries?q=name%3D\" + name)\n    require(status, \"listing registries\"\
-      )\n    return next((r for r in found or [] if r[\"name\"] == name), None)\n\n\
-      \ndef wait_for_core():\n    for _ in range(90):\n        try:\n            if\
-      \ call(\"GET\", \"/health\")[0] == 200:\n                return\n        except\
-      \ OSError:\n            pass\n        time.sleep(10)\n    sys.exit(\"harbor\
-      \ core did not become healthy\")\n\n\ndef ensure(upstream):\n    name = upstream[\"\
-      name\"]\n    user, secret = (os.environ[k] for k in upstream[\"credentials\"\
-      ]) if \"credentials\" in upstream else (None, None)\n    existing = find_registry(name)\n\
-      \    if existing:\n        update = {\"name\": name, \"url\": upstream[\"url\"\
-      ], \"insecure\": False}\n        if user:\n            update.update({\"credential_type\"\
-      : \"basic\", \"access_key\": user, \"access_secret\": secret})\n        require(call(\"\
+      \ err.read().decode(errors=\"replace\")\n\n\ndef require(status, what, body=None,\
+      \ ok=(200, 201)):\n    if status not in ok:\n        sys.exit(\"%s failed with\
+      \ HTTP %s: %s\" % (what, status, body))\n\n\ndef find_registry(name):\n    status,\
+      \ found = call(\"GET\", \"/registries?q=name%3D\" + name)\n    require(status,\
+      \ \"listing registries\")\n    return next((r for r in found or [] if r[\"name\"\
+      ] == name), None)\n\n\ndef wait_for_core():\n    for _ in range(90):\n     \
+      \   try:\n            if call(\"GET\", \"/health\")[0] == 200:\n           \
+      \     return\n        except OSError:\n            pass\n        time.sleep(10)\n\
+      \    sys.exit(\"harbor core did not become healthy\")\n\n\ndef ensure(upstream):\n\
+      \    name = upstream[\"name\"]\n    user, secret = (os.environ[k] for k in upstream[\"\
+      credentials\"]) if \"credentials\" in upstream else (None, None)\n    existing\
+      \ = find_registry(name)\n    if existing and existing.get(\"type\") != upstream[\"\
+      type\"]:\n        require(call(\"DELETE\", \"/registries/%d\" % existing[\"\
+      id\"])[0], \"deleting registry \" + name)\n        existing = None\n    if existing:\n\
+      \        update = {\"name\": name, \"url\": upstream[\"url\"], \"insecure\"\
+      : False}\n        if user:\n            update.update({\"credential_type\":\
+      \ \"basic\", \"access_key\": user, \"access_secret\": secret})\n        require(call(\"\
       PUT\", \"/registries/%d\" % existing[\"id\"], update)[0], \"updating registry\
       \ \" + name)\n        registry_id = existing[\"id\"]\n    else:\n        create\
       \ = {\"name\": name, \"type\": upstream[\"type\"], \"url\": upstream[\"url\"\
@@ -1745,22 +1748,29 @@ items:
       ] = {\"type\": \"basic\", \"access_key\": user, \"access_secret\": secret}\n\
       \        require(call(\"POST\", \"/registries\", create)[0], \"creating registry\
       \ \" + name)\n        registry_id = find_registry(name)[\"id\"]\n\n    status,\
-      \ _ = call(\"HEAD\", \"/projects?project_name=\" + name)\n    if status == 404:\n\
-      \        project = {\"project_name\": name, \"registry_id\": registry_id, \"\
-      metadata\": {\"public\": \"true\"}, \"storage_limit\": -1}\n        require(call(\"\
-      POST\", \"/projects\", project)[0], \"creating project \" + name)\n        print(\"\
-      created proxy cache project %s -> %s\" % (name, upstream[\"url\"]))\n    else:\n\
-      \        require(status, \"checking project \" + name)\n        print(\"proxy\
-      \ cache project %s -> %s already exists\" % (name, upstream[\"url\"]))\n\n\n\
-      wait_for_core()\nfor upstream in UPSTREAMS:\n    ensure(upstream)\n"
+      \ projects = call(\"GET\", \"/projects?name=\" + name + \"&page_size=100\")\n\
+      \    require(status, \"listing projects\", projects)\n    project = next((p\
+      \ for p in projects or [] if p.get(\"name\") == name), None)\n    if project:\n\
+      \        if project.get(\"registry_id\") != registry_id:\n            update\
+      \ = {\"project_name\": name, \"registry_id\": registry_id, \"metadata\": {\"\
+      public\": \"true\"}, \"storage_limit\": -1}\n            require(call(\"PUT\"\
+      , \"/projects/\" + name, update)[0], \"updating project \" + name)\n       \
+      \     print(\"updated proxy cache project %s -> %s\" % (name, upstream[\"url\"\
+      ]))\n        else:\n            print(\"proxy cache project %s -> %s already\
+      \ exists\" % (name, upstream[\"url\"]))\n    else:\n        project = {\"project_name\"\
+      : name, \"registry_id\": registry_id, \"metadata\": {\"public\": \"true\"},\
+      \ \"storage_limit\": -1}\n        status, body = call(\"POST\", \"/projects\"\
+      , project)\n        require(status, \"creating project \" + name, body)\n  \
+      \      print(\"created proxy cache project %s -> %s\" % (name, upstream[\"url\"\
+      ]))\n\n\nwait_for_core()\nfor upstream in UPSTREAMS:\n    ensure(upstream)\n"
   kind: ConfigMap
   metadata:
-    name: harbor-proxy-cache-5aae245f
+    name: harbor-proxy-cache-fd68713c
     namespace: harbor
 - apiVersion: batch/v1
   kind: Job
   metadata:
-    name: harbor-proxy-cache-5aae245f
+    name: harbor-proxy-cache-fd68713c
     namespace: harbor
   spec:
     backoffLimit: 3
@@ -1794,7 +1804,7 @@ items:
         restartPolicy: Never
         volumes:
         - configMap:
-            name: harbor-proxy-cache-5aae245f
+            name: harbor-proxy-cache-fd68713c
           name: scripts
     ttlSecondsAfterFinished: 600
 kind: List

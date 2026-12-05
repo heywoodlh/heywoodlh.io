@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -9,7 +9,7 @@ metadata:
   name: cloudflared
   namespace: cloudflared
 spec:
-  itemPath: vaults/Kubernetes/items/vz6qpnbbus6btqwc4otx3bocqq
+  itemPath: vaults/kubernetes/items/vz6qpnbbus6btqwc4otx3bocqq
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "fleetdm"
   namespace: "monitoring"
 spec:
-  itemPath: "vaults/Kubernetes/items/3dsvyd5opjjrdyobc3e3cgwl2i"
+  itemPath: "vaults/kubernetes/items/3dsvyd5opjjrdyobc3e3cgwl2i"
 ---
 apiVersion: v1
 kind: Service

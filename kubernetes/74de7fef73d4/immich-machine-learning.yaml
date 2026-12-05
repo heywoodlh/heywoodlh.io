@@ -1,0 +1,70 @@
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: immich-machine-learning
+  name: immich-machine-learning
+  namespace: default
+  annotations:
+    heywoodlh.io/cascade: always
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: immich-machine-learning
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: immich-machine-learning
+    spec:
+      priorityClassName: immich
+      automountServiceAccountToken: false
+      containers:
+        - env:
+            - name: IMMICH_VERSION
+              value: "v3.2.2"
+          image: ghcr.io/immich-app/immich-machine-learning:v3.2.2-openvino
+          name: immich-machine-learning
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - mountPath: /cache
+              name: model-cache
+          ports:
+            - containerPort: 3003
+              protocol: TCP
+          resources:
+            requests:
+              gpu.intel.com/i915: "1"
+              cpu: 500m
+              memory: 1024Mi
+            limits:
+              gpu.intel.com/i915: "1"
+              memory: 2048Mi
+      restartPolicy: Always
+      volumes:
+        - name: model-cache
+          hostPath:
+            path: /media/data-ssd/immich-ml/cache
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: immich-machine-learning
+  name: immich-machine-learning
+  namespace: default
+spec:
+  ports:
+    - name: "immich-ml"
+      port: 3003
+      targetPort: 3003
+  selector:
+    app: immich-machine-learning

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "juabsd-forwarder-authkey"
   namespace: "default"
 spec:
-  itemPath: "vaults/Kubernetes/items/zprnv7qso3djtipop56uzoqwlm"
+  itemPath: "vaults/kubernetes/items/zprnv7qso3djtipop56uzoqwlm"
 ---
 apiVersion: v1
 kind: Secret
@@ -92,7 +92,7 @@ spec:
       labels:
         app: juabsd-forwarder
       annotations:
-        checksum/forwards: "cbf65b78ea6240486fe923b294efcbc8d12161df90a8fb01d6bf2f4a2063a12a"
+        checksum/forwards: "3b83241fd5a2f4cf05c828a2b38372bbc4057d3a55dffcaeb2d732adb1a9ae8a"
     spec:
       serviceAccountName: juabsd-forwarder
       securityContext:

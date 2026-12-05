@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 # plex
 ---
 apiVersion: onepassword.com/v1
@@ -7,7 +7,7 @@ metadata:
   name: "plex-cloudflare-token"
   namespace: "media"
 spec:
-  itemPath: "vaults/Kubernetes/items/73gahgdaks7s3hl4dsjoxjzflq"
+  itemPath: "vaults/kubernetes/items/73gahgdaks7s3hl4dsjoxjzflq"
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -1108,7 +1108,7 @@ metadata:
   name: plex-cloudflare-token
   namespace: istio-system
 spec:
-  itemPath: "vaults/Kubernetes/items/73gahgdaks7s3hl4dsjoxjzflq"
+  itemPath: "vaults/kubernetes/items/73gahgdaks7s3hl4dsjoxjzflq"
 ---
 apiVersion: cert-manager.io/v1
 kind: Issuer

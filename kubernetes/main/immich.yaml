@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "immich"
   namespace: "default"
 spec:
-  itemPath: "vaults/Kubernetes/items/udspwt422lpk5bri23jzqgqfhm"
+  itemPath: "vaults/kubernetes/items/udspwt422lpk5bri23jzqgqfhm"
 ---
 apiVersion: apps/v1
 kind: Deployment

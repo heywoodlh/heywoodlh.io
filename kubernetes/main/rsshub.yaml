@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -102,7 +102,7 @@ metadata:
   name: "rsshub"
   namespace: "default"
 spec:
-  itemPath: "vaults/Kubernetes/items/dvcsamqty7467ditg2wrehgiym"
+  itemPath: "vaults/kubernetes/items/dvcsamqty7467ditg2wrehgiym"
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "metasploit-secrets"
   namespace: "machine-learning"
 spec:
-  itemPath: "vaults/Kubernetes/items/sum7oaopcfyfwjubmi2twvtlu4"
+  itemPath: "vaults/kubernetes/items/sum7oaopcfyfwjubmi2twvtlu4"
 ---
 apiVersion: v1
 kind: Service

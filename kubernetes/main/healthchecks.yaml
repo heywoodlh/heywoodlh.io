@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
 metadata:
@@ -8,7 +8,7 @@ metadata:
   name: healthchecks-io
   namespace: monitoring
 spec:
-  itemPath: vaults/Kubernetes/items/tdehpmbj4xwrzz6yzjgoozn7om
+  itemPath: vaults/kubernetes/items/tdehpmbj4xwrzz6yzjgoozn7om
 ---
 apiVersion: batch/v1
 kind: CronJob

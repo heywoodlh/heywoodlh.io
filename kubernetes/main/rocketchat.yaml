@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "rocketchat"
   namespace: "family"
 spec:
-  itemPath: "vaults/Kubernetes/items/tlmzlhvrlrmzxbx6f3ei77sahu"
+  itemPath: "vaults/kubernetes/items/tlmzlhvrlrmzxbx6f3ei77sahu"
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -83,7 +83,7 @@ spec:
         fsGroup: 1000
       containers:
       - name: rocketchat
-        image: "docker.io/rocketchat/rocket.chat:8.5.1"
+        image: "docker.io/rocketchat/rocket.chat:9.1.0"
         ports:
         - name: rocketchat
           containerPort: 3000

@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "xpipe-password"
   namespace: "admin"
 spec:
-  itemPath: "vaults/Kubernetes/items/boofeqmvt6vmcdqsyzczhiwqre"
+  itemPath: "vaults/kubernetes/items/boofeqmvt6vmcdqsyzczhiwqre"
 ---
 apiVersion: v1
 kind: ServiceAccount

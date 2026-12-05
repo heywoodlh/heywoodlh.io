@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
@@ -6,7 +6,7 @@ metadata:
   name: "miniflux-db"
   namespace: "default"
 spec:
-  itemPath: "vaults/Kubernetes/items/mmvpitotypsaor7jvxc5e2xhim"
+  itemPath: "vaults/kubernetes/items/mmvpitotypsaor7jvxc5e2xhim"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -82,7 +82,7 @@ metadata:
   name: "miniflux"
   namespace: "default"
 spec:
-  itemPath: "vaults/Kubernetes/items/3jdvjlmc67dfngycergck6ikxq"
+  itemPath: "vaults/kubernetes/items/3jdvjlmc67dfngycergck6ikxq"
 ---
 apiVersion: apps/v1
 kind: Deployment

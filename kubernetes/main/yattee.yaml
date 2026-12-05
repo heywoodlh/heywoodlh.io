@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at fcb8e7ffb3fc
+# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -26,7 +26,7 @@ spec:
         kubernetes.io/hostname: homelab
       containers:
         - name: yattee
-          image: "docker.io/yattee/yattee-server:1.0.9"
+          image: "docker.io/yattee/yattee-server:1.0.11"
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
