@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
+# heywoodlh/nixos-configs kubernetes manifests at 222e2c0a7d7b
 # plex
 ---
 apiVersion: onepassword.com/v1
@@ -829,7 +829,7 @@ spec:
       nodeSelector:
         kubernetes.io/hostname: homelab
       containers:
-      - image: docker.io/rmcrackan/libation:14.2.0
+      - image: docker.io/rmcrackan/libation:14.3.0-rc.3
         resources:
           requests:
             cpu: "50m"

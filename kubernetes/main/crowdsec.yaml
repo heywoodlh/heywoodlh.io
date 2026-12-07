@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 74de7fef73d4
+# heywoodlh/nixos-configs kubernetes manifests at 222e2c0a7d7b
 apiVersion: onepassword.com/v1
 kind: OnePasswordItem
 metadata:
@@ -19,8 +19,8 @@ metadata:
   namespace: security
 type: Opaque
 data:
-  csLapiSecret: blEjN1swblBrcWArIFd4Kl11Q2Rwa2J7SEVBRFp2Jy1jI1h5cDpAcExcPS4rUilNbkBbSHpcOiE6bEozLk41Ng==
-  registrationToken: ekRJQWZLazZ2eFNCb2tDWllCakpqT3VZano5WDg2d2EzN2dQUjZ6QXdQTGV5cHo2
+  csLapiSecret: Ozc5MEMvKXRGJlY3KEJeKEFJI0U6MzNNUU9icGMxLzApZU9COWB7RkNwcF08K2IsL3JsT2BKRFl4V0VHZTZIaQ==
+  registrationToken: Ym1SYXBCa2JLUFp1VU1LbTlEd3VBbXFSWGdEbW1PTDlFeVRzNG5oMXViNDNRa3VK
 ---
 # Source: crowdsec/templates/docker-start-configmap.yaml
 apiVersion: v1
@@ -501,7 +501,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/lapi-secret: 4064cf0b52cbea7db79565ef9b46d7cce2876b6106cc04bfdfe28b9fbe34ab6a
+        checksum/lapi-secret: fb429aeabc6c5368089f76416dcf663ff1732129513bfbf72d603d914a5d64a0
         checksum/lapi-configmap: 5f81bdc08f32bc76fdb8210fa8afd96c741d1bb334f2cbf5d3a76cd7cd8e4ba7
       labels:
         k8s-app: crowdsec
