@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 222e2c0a7d7b
+# heywoodlh/nixos-configs kubernetes manifests at 92764487e9be
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

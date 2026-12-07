@@ -1,4 +1,4 @@
-# heywoodlh/nixos-configs kubernetes manifests at 222e2c0a7d7b
+# heywoodlh/nixos-configs kubernetes manifests at 92764487e9be
 # plex
 ---
 apiVersion: onepassword.com/v1
@@ -1047,11 +1047,11 @@ spec:
             value: "false"
         resources:
           requests:
-            cpu: 250m
-            memory: 512Mi
+            cpu: 500m
+            memory: 1Gi
             gpu.intel.com/i915: "1"
           limits:
-            memory: 4Gi
+            memory: 8Gi
             gpu.intel.com/i915: "1"
       volumes:
       - name: tdarr-server
@@ -1068,7 +1068,7 @@ spec:
           type: DirectoryOrCreate
       - name: tdarr-temp
         hostPath:
-          path: /media/config/services/tdarr/temp
+          path: /media/data-ssd/tdarr-temp
           type: DirectoryOrCreate
       - name: media
         hostPath:
