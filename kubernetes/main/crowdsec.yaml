@@ -19,8 +19,8 @@ metadata:
   namespace: security
 type: Opaque
 data:
-  csLapiSecret: J29qPlRsSDlwNDB5QS1xWyMxU31NbFRcI3U/Rl4saikuZVtYY3sqW2B7b1hQZDFPQll1VGtIPSFLfkMySjBOcg==
-  registrationToken: TGlxS0JzdTFvNGRROTBrRFRMaWtjS0tFUG8weG1Rbm96bDd6WnkwVERGRndSejUz
+  csLapiSecret: b0kkPWtObj8uJ2tgRWM5a2wnSzorMkQmcjdCJ2thSzplXE91SXZKdXI/VyMwTT0wO3pqKC5qW3RARiV2VStXNQ==
+  registrationToken: OFJObldKNW9tSGlZdGF2WkZpQmJmTDNqTHBUYTgyRlQyWVIyazZDZ0ZtTkJsZ1Bn
 ---
 # Source: crowdsec/templates/docker-start-configmap.yaml
 apiVersion: v1
@@ -501,7 +501,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/lapi-secret: 7d9350160efe99ccb9eaa3357b6f5729be264216831c02555bfec1e9f481dcce
+        checksum/lapi-secret: 9e789b1ecce826cedb2761af5c5b3fe5a1d558a3ef9619d8be11afd0b41b1689
         checksum/lapi-configmap: 5f81bdc08f32bc76fdb8210fa8afd96c741d1bb334f2cbf5d3a76cd7cd8e4ba7
       labels:
         k8s-app: crowdsec
